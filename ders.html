@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ders · {ad}</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#3b5bdb">
+<meta name="theme-color" content="#0f766e">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/ortak.css">
 <style>
   html, body { height: 100%; background: #fff; overflow: hidden; }
   .ekran { position: fixed; inset: 0; display: flex; flex-direction: column; }
-  .pbar { display: flex; align-items: center; gap: 12px; padding: 10px 2.5vw; background: #f3f5fa; border-bottom: 1px solid #e1e6ee; flex-wrap: wrap; font-size: clamp(14px, 1.8vh, 20px); }
+  .pbar { display: flex; align-items: center; gap: 12px; padding: 10px 2.5vw; background: #f2f6f7; border-bottom: 1px solid #e1e6ee; flex-wrap: wrap; font-size: clamp(14px, 1.8vh, 20px); }
   .pbar .sinif { font-weight: 800; }
   .pbar .spacer { flex: 1; }
   .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #c0c6d0; margin-right: 6px; vertical-align: middle; }
@@ -33,7 +33,7 @@
   .opt.yanlis { border-color: var(--bad); background: var(--bad-soft); }
   .opt.yanlis .harf { background: var(--bad); }
   .opt.soluk { opacity: .45; }
-  .harf { flex: 0 0 auto; width: 1.7em; height: 1.7em; border-radius: 12px; background: #1b2233; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .harf { flex: 0 0 auto; width: 1.7em; height: 1.7em; border-radius: 12px; background: var(--lacivert); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
   .bars { display: grid; gap: 1.6vh; }
   .brow { display: grid; grid-template-columns: 2.2em 1fr 7.5em; align-items: center; gap: 1.2vw; font-size: clamp(18px, 3.2vh, 40px); }
   .brow .track { height: 1.7em; background: #eef1f5; border-radius: 12px; overflow: hidden; position: relative; }
@@ -50,7 +50,7 @@
   .chips span.bos { background: #e6e9ef; color: #8892a3; }
   .telqr { display: flex; gap: 10px; align-items: center; font-size: clamp(12px, 1.6vh, 16px); color: var(--muted); max-width: 260px; }
   .telqr svg { width: clamp(70px, 11vh, 120px); height: auto; flex: 0 0 auto; }
-  .kontrol { display: flex; gap: 10px; padding: 10px 2.5vw calc(10px + env(safe-area-inset-bottom)); background: #f3f5fa; border-top: 1px solid #e1e6ee; }
+  .kontrol { display: flex; gap: 10px; padding: 10px 2.5vw calc(10px + env(safe-area-inset-bottom)); background: #f2f6f7; border-top: 1px solid #e1e6ee; }
   .kontrol .btn { min-height: 64px; font-size: clamp(17px, 2.4vh, 26px); border-radius: 14px; flex: 1; }
   .kontrol .btn.dar { flex: 0 0 auto; min-width: 72px; }
   .orta { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2.2vh; padding: 20px; min-height: 0; }
@@ -60,6 +60,7 @@
   .ozet b { display: block; font-size: clamp(30px, 7vh, 80px); }
   .menu { position: absolute; right: 2.5vw; bottom: 96px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.18); padding: 8px; display: grid; gap: 6px; min-width: 240px; z-index: 30; }
   .menu .btn { justify-content: flex-start; min-height: 52px; font-size: 18px; }
+  .toast { bottom: 108px; }
   /* Takım modu */
   .skor { display: flex; gap: 10px; flex-wrap: wrap; }
   .skor .tk { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 12px; color: #fff; font-weight: 800; font-size: clamp(15px, 2.2vh, 26px); opacity: .55; }
