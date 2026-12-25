@@ -1,0 +1,16 @@
+Telif Hakkı (c) 2026 [Sahibin adı soyadı]. Tüm hakları saklıdır.
+
+Bu yazılımın kaynak kodu, tasarımı, işaretleyici kart seti ve belgeleri telif hakkıyla
+korunmaktadır. Yazılımın resmi adresi üzerinden ücretsiz kullanımı serbesttir; ancak sahibinin
+yazılı izni olmadan kodun tamamının veya bir bölümünün kopyalanması, değiştirilmesi, başka bir
+adreste yayınlanması, dağıtılması, satılması ya da başka bir ürüne dahil edilmesi yasaktır.
+
+Kodun herkese açık bir depoda görünür olması, yukarıdaki haklardan vazgeçildiği anlamına gelmez.
+
+Üçüncü taraf bileşenler kendi lisanslarına tabidir:
+  js/vendor/firebase.js   Firebase JS SDK, Apache Lisansı 2.0
+  js/vendor/cv.js, aruco.js  js-aruco2, BSD lisansı
+  js/vendor/qrcode.js     qrcode-generator, MIT lisansı
+
+All rights reserved. No license is granted to copy, modify, host or redistribute this software
+except through its official address, without prior written permission of the copyright holder.

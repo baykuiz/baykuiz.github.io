@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com https://*.firebaseio.com https://*.firebasedatabase.app; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseapp.com https://www.google.com; frame-src https://www.youtube-nocookie.com https://*.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.google.com https://recaptcha.google.com https://accounts.google.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: mediastream:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · {ad}</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/ortak.css">
+<style>
+  header.ust { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .ustic { max-width: 1100px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; }
+  .ustic .logo { font-weight: 800; font-size: 20px; color: var(--accent); text-decoration: none; }
+  nav.menu { display: flex; gap: 2px; overflow-x: auto; flex: 1; }
+  nav.menu a { padding: 8px 12px; border-radius: 8px; text-decoration: none; color: #475467; font-weight: 600; white-space: nowrap; }
+  nav.menu a.on { background: var(--accent-soft); color: var(--accent); }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 26px; margin: 4px 0 4px; }
+  .baslik { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .geri { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .bant { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--ok-soft); border: 1px solid #bfe8d2; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .adim { display: flex; gap: 10px; align-items: center; padding: 8px 0; }
+  .adim .isaret { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #c9cfdb; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; flex: 0 0 auto; }
+  .adim.tamam .isaret { background: var(--ok); border-color: var(--ok); }
+  .adim.tamam .ad { color: var(--muted); text-decoration: line-through; }
+  .sayilar { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .sayi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .sayi b { display: block; font-size: 26px; }
+  .sayi span { color: var(--muted); font-size: 13px; }
+  .liste-satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .liste-satir:last-child { border-bottom: 0; }
+  .qkart { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .qkart.hatali { border-color: #f3b9c4; }
+  .qkart .qust { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .qkart textarea { min-height: 64px; }
+  .secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  @media (max-width: 640px) { .secenekler { grid-template-columns: 1fr; } }
+  .secenek { display: flex; gap: 8px; align-items: center; }
+  .harfdugme { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; border: 2px solid #d0d5dd; background: #fff; font-weight: 800; cursor: pointer; }
+  .harfdugme.dogru { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .kaydet-durum { font-size: 13px; color: var(--muted); }
+  .adimlar { display: grid; gap: 18px; }
+  .adimlar h3 { margin: 0 0 10px; font-size: 16px; }
+  .adimlar h3 span { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; align-items: center; justify-content: center; margin-right: 8px; font-size: 14px; }
+  .modkart .ikon { font-size: 26px; }
+  .dagilim { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dagilim span { font-size: 12.5px; padding: 1px 7px; border-radius: 6px; background: #f2f4f7; }
+  .dagilim span.d { background: var(--ok-soft); color: #0e7a45; font-weight: 700; }
+  /* Başlarken */
+  .baslarken { margin-bottom: 18px; }
+  .ilerleme { height: 8px; background: #eef1f5; border-radius: 99px; overflow: hidden; margin: 12px 0 16px; }
+  .ilerleme i { display: block; height: 100%; background: linear-gradient(90deg, var(--ok), #3ec486); border-radius: 99px; transition: width .5s; }
+  .adimgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .adimkart { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; background: #fff; transition: border-color .2s, background .2s; }
+  .adimkart.siradaki { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .adimkart.tamam { background: var(--ok-soft); border-color: #9fdcbc; }
+  .adimust { display: flex; justify-content: space-between; align-items: center; }
+  .adimno { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #c9cfdb; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #667085; font-size: 14px; }
+  .adimkart.siradaki .adimno { border-color: var(--accent); color: var(--accent); }
+  .adimkart.tamam .adimno { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .adimikon { font-size: 22px; }
+  .adimad { font-weight: 700; font-size: 15.5px; }
+  .adimacik { color: var(--muted); font-size: 13.5px; flex: 1; }
+  .adimdurum { margin-top: 4px; }
+  .adimkart.tamam .adimdurum { color: #0e7a45; font-weight: 700; font-size: 13.5px; }
+  /* Biçimli metin düzenleyici */
+  .bicimcubuk { position: sticky; top: 58px; z-index: 10; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .bicimcubuk button { min-width: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+  .bicimcubuk button:hover { border-color: #b9c3d6; }
+  .zengin { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #fff; line-height: 1.45; outline: none; word-break: break-word; flex: 1; min-width: 0; }
+  .zengin:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .zengin:empty:before { content: attr(data-ph); color: #98a2b3; }
+  .zengin.metin { min-height: 64px; }
+  .zengin.tek { min-height: 40px; }
+  .medyaozet { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--accent-soft); border-radius: 10px; padding: 6px 12px; margin-top: 8px; font-weight: 600; font-size: 14.5px; }
+  .medyaon iframe { width: min(100%, 480px); aspect-ratio: 16 / 9; border: 0; border-radius: 12px; margin-top: 12px; }
+  /* Telefon sayfası */
+  .telgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .telgrid .card { margin: 0; }
+  .karekod { display: flex; justify-content: center; margin: 8px 0 14px; }
+  .karekod svg { width: 190px; height: auto; }
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="ustic">
+    <a class="logo" href="#/" style="display:flex;align-items:center;gap:8px"><img src="icons/icon-192.png" alt="" width="30" height="30"><span data-uygulama-adi style="color:var(--ink)">Baykuiz</span></a>
+    <nav class="menu">
+      <a href="#/" data-r="">Ana sayfa</a>
+      <a href="#/siniflar" data-r="siniflar">Sınıflar</a>
+      <a href="#/setler" data-r="setler">İçerikler</a>
+      <a href="#/telefon" data-r="telefon">Telefon</a>
+      <a href="#/hesap" data-r="hesap">Hesap</a>
+    </nav>
+    <a class="btn primary sm" href="#/ders-baslat">Ders başlat</a>
+  </div>
+</header>
+<main id="icerik"><div class="empty"><span class="spin"></span></div></main>
+
+<script src="js/ayar.js"></script>
+<script src="js/vendor/firebase.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/ders-ortak.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

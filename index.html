@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com https://*.firebaseio.com https://*.firebasedatabase.app; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseapp.com https://www.google.com; frame-src https://*.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.google.com https://recaptcha.google.com https://accounts.google.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: mediastream:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{ad} · Telefonsuz sınıfta herkesin sesi</title>
+<meta name="description" content="Öğrencilerin telefon kullanmadan, basılı kartlarla cevap verdiği ücretsiz sınıf etkinliği platformu.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/ortak.css">
+<style>
+  .ust { max-width: 1100px; margin: 0 auto; padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+  .ust .logo { font-weight: 800; font-size: 22px; color: var(--accent); text-decoration: none; flex: 1; }
+  .kahraman { max-width: 1100px; margin: 0 auto; padding: 40px 18px 30px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  @media (max-width: 820px) { .kahraman { grid-template-columns: 1fr; padding-top: 20px; } }
+  .kahraman h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 0 0 16px; }
+  .kahraman p.alt { font-size: 19px; color: #475467; margin: 0 0 24px; }
+  .gorsel { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+  .gorsel .soru { font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+  .gorsel .bar2 { display: grid; grid-template-columns: 26px 1fr 48px; gap: 8px; align-items: center; margin: 8px 0; font-weight: 700; }
+  .gorsel .t { height: 22px; background: #eef1f5; border-radius: 6px; overflow: hidden; }
+  .gorsel .f { height: 100%; background: #9aa7ba; }
+  .gorsel .d .f { background: var(--ok); }
+  .bolum { max-width: 1100px; margin: 0 auto; padding: 26px 18px; }
+  .bolum h2 { font-size: 26px; margin: 0 0 16px; }
+  .ozellik .ikon { font-size: 28px; }
+  .ozellik .t { margin-top: 6px; }
+  .adimlar3 { counter-reset: a; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .adimlar3 .tile::before { counter-increment: a; content: counter(a); display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 8px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 18px 40px; }
+</style>
+</head>
+<body>
+<div class="ust">
+  <a class="logo" href="index.html" style="display:flex;align-items:center;gap:10px"><img src="icons/icon-192.png" alt="" width="36" height="36"><span data-uygulama-adi style="color:var(--ink)">Baykuiz</span></a>
+  <a class="btn ghost" href="giris.html" id="girisBtn">Giriş yap</a>
+  <a class="btn primary" href="giris.html?kayit=1" id="kayitBtn">Ücretsiz kayıt ol</a>
+</div>
+
+<section class="kahraman">
+  <div>
+    <h1>Telefonsuz sınıfta herkesin sesi</h1>
+    <p class="alt">Öğrenciler basılı kartlarla cevap verir, siz telefonunuzla bütün sınıfı birkaç saniyede okutursunuz. Sorular tahtada, sonuçlar raporunuzda.</p>
+    <div class="row"><a class="btn primary lg" href="giris.html?kayit=1">Hemen başla</a><a class="btn lg" href="kartlar.html">Kartları incele</a></div>
+    <p class="small muted" style="margin-top:14px">Ücretsiz. Soru sınırı yok. Türkçe arayüz.</p>
+  </div>
+  <div class="gorsel" aria-hidden="true">
+    <div class="muted small">Soru 3 / 10 · 7/B</div>
+    <div class="soru">"Koşarak geldi." cümlesindeki fiilimsi hangisidir?</div>
+    <div class="bar2 d"><span>✓</span><div class="t"><div class="f" style="width:78%"></div></div><span>%78</span></div>
+    <div class="bar2"><span>B</span><div class="t"><div class="f" style="width:12%"></div></div><span>%12</span></div>
+    <div class="bar2"><span>C</span><div class="t"><div class="f" style="width:6%"></div></div><span>%6</span></div>
+    <div class="bar2"><span>D</span><div class="t"><div class="f" style="width:4%"></div></div><span>%4</span></div>
+    <div class="muted small" style="margin-top:10px">Cevap verenler: 32 / 32</div>
+  </div>
+</section>
+
+<section class="bolum">
+  <h2>Nasıl çalışır?</h2>
+  <div class="adimlar3">
+    <div class="tile"><div class="t">Sınıfınızı ve sorularınızı ekleyiniz</div><div class="s">Öğrenci listesini Excel'den yapıştırınız; isterseniz yalnızca numara kullanınız. Soruları tek tek yazınız ya da Excel'den toplu aktarınız.</div></div>
+    <div class="tile"><div class="t">Kartları yazdırıp dağıtınız</div><div class="s">Her öğrenciye bir numaralı kart. Kartın hangi kenarı yukarıdaysa o harf cevaptır.</div></div>
+    <div class="tile"><div class="t">Soruyu tahtaya yansıtınız, sınıfı tarayınız</div><div class="s">Telefonunuzu sınıfta gezdiriniz; cevap verenlerin adları tahtada belirir.</div></div>
+    <div class="tile"><div class="t">Sonucu gösteriniz, raporu alınız</div><div class="s">Doğru cevabı ve dağılımı tek dokunuşla gösteriniz. Soru ve öğrenci bazlı raporlar kendiliğinden oluşur.</div></div>
+  </div>
+</section>
+
+<section class="bolum">
+  <h2>Sınıf etkinliği modları</h2>
+  <div class="grid">
+    <div class="tile ozellik"><div class="ikon">🗂️</div><div class="t"><b>Kâğıt modu</b></div><div class="s">Bütün sınıf aynı anda cevap verir.</div></div>
+    <div class="tile ozellik"><div class="ikon">🏆</div><div class="t"><b>Takım modu</b></div><div class="s">Sorular takımlara dağıtılır, puan tablosu tutulur.</div></div>
+    <div class="tile ozellik"><div class="ikon">🎡</div><div class="t"><b>Konuşma çarkı</b></div><div class="s">Konuşma etkinlikleri için konu ve öğrenci seçer.</div></div>
+    <div class="tile ozellik"><div class="ikon">🎲</div><div class="t"><b>Rastgele öğrenci</b></div><div class="s">Rastgele bir öğrenci seçer ve ona bir soru getirir.</div></div>
+    <div class="tile ozellik"><div class="ikon">📦</div><div class="t"><b>Kutu açma</b></div><div class="s">Numaralı kutulardan birini seçiniz, içinden soru çıksın.</div></div>
+    <div class="tile ozellik"><div class="ikon">🎯</div><div class="t"><b>Puanlı çarkıfelek</b></div><div class="s">Önce çark döner; puan, ödül, ceza ya da pas çıkar. Sonra soru gelir.</div></div>
+    <div class="tile ozellik"><div class="ikon">🧩</div><div class="t"><b>Gruplama oyunu</b></div><div class="s">Kartlar tahtada doğru gruba sürüklenir.</div></div>
+    <div class="tile ozellik"><div class="ikon">👥</div><div class="t"><b>Takım oluşturma</b></div><div class="s">Sınıfı elle ya da rastgele takımlara ayırır; her etkinlikte kullanılır.</div></div>
+    <div class="tile ozellik"><div class="ikon">🎧</div><div class="t"><b>Video ve ses soruları</b></div><div class="s">Bir YouTube kesiti ya da ses dosyası üzerinden soru sorunuz.</div></div>
+  </div>
+</section>
+
+<section class="bolum">
+  <h2>Öğrenci verisi</h2>
+  <p>Öğrenciler hesap açmaz ve cihaz kullanmaz. Öğrenci adı girmek zorunlu değildir; yalnızca kart numarasıyla da çalışabilirsiniz. Verilerinizi yalnızca siz görürsünüz, istediğiniz zaman indirebilir ya da silebilirsiniz.</p>
+</section>
+
+<footer><span data-uygulama-adi>Baykuiz</span> · Ücretsiz sınıf etkinliği platformu</footer>
+<script src="js/ayar.js"></script>
+<script src="js/vendor/firebase.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

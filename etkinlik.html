@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com https://*.firebaseio.com https://*.firebasedatabase.app; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseapp.com https://www.google.com; frame-src https://*.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.google.com https://recaptcha.google.com https://accounts.google.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: mediastream:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etkinlik · {ad}</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/ortak.css">
+<style>
+  html, body { height: 100%; background: #fff; }
+  .ekran { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  .bar1 { display: flex; align-items: center; gap: 14px; padding: 10px 2.5vw; background: #f3f5fa; border-bottom: 1px solid #e1e6ee; flex-wrap: wrap; font-size: clamp(15px, 2vh, 22px); }
+  .bar1 h1 { font-size: clamp(20px, 3.4vh, 38px); margin: 0; flex: 1; min-width: 0; }
+  .orta { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2vh; padding: 20px; }
+  .kontrol { display: flex; gap: 10px; padding: 10px 2.5vw calc(10px + env(safe-area-inset-bottom)); background: #f3f5fa; border-top: 1px solid #e1e6ee; flex-wrap: wrap; }
+  .kontrol .btn { min-height: 56px; font-size: clamp(16px, 2.2vh, 24px); border-radius: 14px; flex: 1; }
+  .govde { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1.6vh; padding: 1.8vh 2.5vw; }
+  .sutunlar { flex: 1; min-height: 0; display: grid; gap: 1.4vw; }
+  .sutun { display: flex; flex-direction: column; border: 3px solid var(--r); border-radius: 20px; background: color-mix(in srgb, var(--r) 9%, #fff); min-height: 0; overflow: hidden; transition: box-shadow .15s; }
+  .sutun .bas { background: var(--r); color: #fff; font-weight: 800; text-align: center; font-size: clamp(18px, 3.4vh, 42px); padding: 1vh 1vw; line-height: 1.15; overflow-wrap: anywhere; }
+  .sutun .ic { flex: 1; overflow-y: auto; padding: 1.4vh 1vw; display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; justify-content: center; }
+  .sutun.uzeri { box-shadow: 0 0 0 6px color-mix(in srgb, var(--r) 35%, transparent); }
+  .kart { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; background: #fff; border: 2px solid #cfd6e3; border-radius: 14px; padding: .45em .8em; font: inherit; font-weight: 800; font-size: clamp(17px, 3vh, 36px); line-height: 1.15; box-shadow: 0 3px 8px rgba(16,24,40,.14); overflow-wrap: anywhere; max-width: 100%; }
+  .kart.secili { outline: 4px solid var(--accent); outline-offset: 2px; }
+  .kart.tasiniyor { opacity: .25; }
+  .kart.hayalet { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; cursor: grabbing; box-shadow: 0 14px 34px rgba(16,24,40,.32); margin: 0; }
+  .kart.sabit { cursor: default; }
+  .nokta { position: absolute; top: -9px; right: -9px; min-width: 24px; height: 24px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .nokta.d { background: var(--ok); } .nokta.y { background: var(--bad); }
+  .havuz { flex: 0 0 auto; max-height: 38vh; overflow-y: auto; min-height: 84px; border: 2px dashed #cfd6e3; border-radius: 18px; padding: 1.6vh 1.2vw; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+  .havuz.uzeri { border-color: var(--accent); background: var(--accent-soft); }
+  .havuz.tekli .kart { font-size: clamp(26px, 5.4vh, 64px); box-shadow: 6px 6px 0 #e4e8f1, 12px 12px 0 #eef1f6, 0 3px 8px rgba(16,24,40,.14); }
+  .takimlar .kart { font-size: clamp(16px, 2.7vh, 32px); }
+  .takimlar .bas input { width: 100%; background: transparent; border: 0; color: #fff; font: inherit; text-align: center; padding: 0; }
+  .takimlar .bas small { display: block; font-size: .5em; font-weight: 600; opacity: .9; }
+  .kur { flex: 1; overflow-y: auto; padding: 20px 16px 40px; }
+  .kur > div { max-width: 900px; margin: 0 auto; display: grid; gap: 14px; }
+  .kur .card { margin: 0; }
+  .kisi { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 12px; cursor: pointer; font-weight: 600; }
+  .kisi.yok { text-decoration: line-through; color: #98a2b3; background: #f2f4f7; }
+  @media (max-width: 700px) { .sutunlar { grid-template-columns: 1fr 1fr !important; } }
+</style>
+</head>
+<body>
+<div class="ekran" id="ekran"><div class="orta"><span class="spin"></span></div></div>
+<script src="js/ayar.js"></script>
+<script src="js/vendor/firebase.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/ders-ortak.js"></script>
+<script src="js/etkinlik.js"></script>
+</body>
+</html>

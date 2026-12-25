@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com https://*.firebaseio.com https://*.firebasedatabase.app; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseapp.com https://www.google.com; frame-src https://*.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.google.com https://recaptcha.google.com https://accounts.google.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: mediastream:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartlar · {ad}</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6feb">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/ortak.css">
+<style>
+  .preview { overflow: auto; padding: 10px 0; }
+  .sheet {
+    width: 210mm; height: 297mm;
+    background: #fff;
+    margin: 0 auto 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    display: grid;
+    position: relative;
+    overflow: hidden;
+  }
+  .sheet.l1 { grid-template-columns: 210mm; grid-template-rows: 297mm; }
+  .sheet.l2 { grid-template-columns: 210mm; grid-template-rows: 148.5mm 148.5mm; }
+  .sheet.l4 { grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; }
+  .cell { position: relative; outline: .2mm dashed #c9ced6; outline-offset: -.1mm; }
+  .cell.empty { outline: none; }
+  .marker { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .marker svg { display: block; width: 100%; height: 100%; }
+  .ltr {
+    position: absolute; left: 50%; top: 50%;
+    font-weight: 800; color: #333; line-height: 1;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .num {
+    position: absolute; font-family: Arial, Helvetica, sans-serif;
+    color: #555; font-weight: 700; line-height: 1;
+  }
+  .sizeinfo { position: absolute; font: 3mm Arial, sans-serif; color: #999; }
+  .adyaz { position: absolute; left: 7mm; top: 6mm; font: 600 3.4mm Arial, sans-serif; color: #444; max-width: 80%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 48px; }
+  .card { margin: 14px 0; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    .noprint { display: none !important; }
+    .wrap { max-width: none; padding: 0; margin: 0; }
+    .preview { padding: 0; overflow: visible; }
+    .sheet { box-shadow: none; margin: 0; page-break-after: always; break-after: page; }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="noprint">
+    <a href="panel.html">← Panel</a>
+    <h1 id="baslik">Kartları yazdır</h1>
+    <p class="muted">Kartları buradan yazdırınız. Her öğrenciye bir kart verilir. Öğrenci, seçtiği harfi kartın üst kenarına getirerek kartı kaldırır.</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="field">
+          <label for="mode">Ne yazdırılacak?</label>
+          <select id="mode">
+            <option value="set">Kart seti</option>
+            <option value="test">Boyut deneme sayfası</option>
+          </select>
+        </div>
+        <div class="field sinifonly hidden" style="min-width:220px">
+          <label>&nbsp;</label>
+          <label style="font-weight:500"><input type="checkbox" id="adlar" checked> Kartlara öğrenci adını yaz</label>
+        </div>
+        <div class="field setonly">
+          <label for="from">İlk kart</label>
+          <input id="from" type="number" min="1" value="1">
+        </div>
+        <div class="field setonly">
+          <label for="to">Son kart</label>
+          <input id="to" type="number" min="1" value="30">
+        </div>
+        <div class="field setonly">
+          <label for="layout">Sayfa düzeni (A4)</label>
+          <select id="layout">
+            <option value="1">Sayfa başına 1 kart</option>
+            <option value="2">Sayfa başına 2 kart (A5)</option>
+            <option value="4">Sayfa başına 4 kart (A6)</option>
+          </select>
+        </div>
+        <div class="field setonly">
+          <label for="size">İşaretleyici boyu (cm)</label>
+          <input id="size" type="number" min="4" max="17" step="0.5" value="14">
+        </div>
+      </div>
+      <p id="warn" class="note" style="display:none;margin-top:12px"></p>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="print">Yazdır / PDF olarak kaydet</button>
+        <span class="muted" id="summary"></span>
+      </div>
+    </div>
+
+    <div class="note">
+      Yazdırırken <b>Ölçek: %100 (Gerçek boyut)</b> ve <b>Kenar boşlukları: Yok</b> seçiniz. Mat kâğıt kullanınız; parlak laminasyon ışığı yansıtıp okumayı zorlaştırır.
+      Kartın siyah çerçevesinin etrafındaki beyaz boşluğu kesmeyiniz.
+    </div>
+  </div>
+
+  <div class="preview" id="preview"></div>
+</div>
+
+<script src="js/ayar.js"></script>
+<script src="js/vendor/firebase.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/ortak.js"></script>
+<script src="js/ders-ortak.js"></script>
+<script src="js/sozluk.js"></script>
+<script src="js/kartlar.js"></script>
+</body>
+</html>
