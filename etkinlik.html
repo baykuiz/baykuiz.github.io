@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/ortak.css">
+<script src="js/dil.js"></script>
 <style>
   html, body { height: 100%; background: #fff; }
   .ekran { position: fixed; inset: 0; display: flex; flex-direction: column; }
@@ -41,6 +42,22 @@
   .kur > div { max-width: 900px; margin: 0 auto; display: grid; gap: 14px; }
   .kur .card { margin: 0; }
   @media (max-width: 700px) { .sutunlar { grid-template-columns: 1fr 1fr !important; } }
+  /* Passaparola */
+  .ppsahne { flex: 1; position: relative; min-height: 0; }
+  .ppcember, .ppikili { position: absolute; inset: 0; }
+  .pph { position: absolute; border-radius: 50%; background: #d11a3a; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 4px 8px rgba(15,28,46,.28); transition: background .4s; }
+  .pph.d { background: var(--ok); }
+  .pporta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-weight: 800; letter-spacing: .03em; white-space: nowrap; }
+  .ppikili { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 3vw; padding: 3vh 3vw; }
+  .ppsol { display: flex; align-items: center; justify-content: center; }
+  .ppharf { width: min(25vw, 56vh); aspect-ratio: 1; border-radius: 50%; background: var(--amber); border: 6px solid var(--lacivert); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: min(14vw, 32vh); line-height: 1; transition: background .3s, color .3s, border-color .3s; }
+  .ppharf.d { background: var(--ok); color: #fff; border-color: #fff; box-shadow: 0 8px 24px rgba(15,28,46,.25); }
+  .ppsag { display: flex; flex-direction: column; justify-content: center; gap: 3vh; min-height: 0; overflow: hidden; }
+  .ppsoru { background: #fff; border-radius: 20px; border: 1px solid var(--line); border-left: 12px solid var(--amber); box-shadow: var(--shadow-lg); padding: 3vh 2.5vw; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .ppcevap { align-self: flex-start; max-width: 100%; font-weight: 800; color: #c4163a; border: 4px solid #c4163a; border-radius: 16px; padding: 1.4vh 2vw; line-height: 1.15; visibility: hidden; }
+  .ppcevap.goster { visibility: visible; animation: ppgir .45s cubic-bezier(.18,.89,.32,1.28); }
+  @keyframes ppgir { from { transform: scale(.4); opacity: 0; } }
+  @media (max-width: 640px) { .ppikili { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .ppharf { width: 26vw; font-size: 15vw; } }
 </style>
 </head>
 <body>

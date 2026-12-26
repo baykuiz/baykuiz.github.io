@@ -12,6 +12,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/ortak.css">
+<script src="js/dil.js"></script>
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body { overflow-x: hidden; }
@@ -24,6 +25,7 @@
   .ust nav a { color: #475a70; text-decoration: none; font-weight: 600; font-size: 15px; }
   .ust nav a:hover { color: var(--ink); }
   @media (max-width: 860px) { .ust nav { display: none; } .logo { flex: 1; } }
+  @media (max-width: 520px) { #girisBtn { display: none; } }
   @media (max-width: 420px) { .ust .btn { padding: 8px 11px; font-size: 14px; } .logo { font-size: 20px; } .ust .ic { padding: 0 14px; } }
   /* Açılış */
   .acilis { position: relative; padding: 122px 0 90px; }
@@ -103,6 +105,9 @@
   .grupornek button > span { align-self: stretch; margin: 0 -8px; color: #fff; padding: 5px; font-size: 14px; }
   .grupornek em { font-style: normal; font-size: 13px; } .grupornek em.y { color: var(--bad); } .grupornek em.d { color: #0e7a45; }
   .sozcuk { grid-column: 1 / -1; justify-self: center; background: #fff; border: 2px solid #c9d3dd; border-radius: 13px; padding: 9px 20px; font-weight: 800; font-size: 20px; box-shadow: 5px 5px 0 #dfe6ec; margin-bottom: 6px; }
+  .pporn { width: 118px; height: 118px; border-radius: 50%; background: var(--amber); border: 5px solid var(--lacivert); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 62px; transition: background .3s, color .3s; }
+  .pporn.d { background: var(--ok); color: #fff; }
+  .hvz { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255,255,255,.09); border-radius: 12px; padding: 11px 14px; font-weight: 700; } .hvz small { font-weight: 500; color: #b9c9d8; }
   .buyukad { font-weight: 800; font-size: 32px; letter-spacing: -.03em; text-align: center; min-height: 1.25em; width: 100%; }
   .takimornek { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .takimornek div { border-radius: 13px; padding: 9px; color: #fff; font-weight: 700; font-size: 13.500px; line-height: 1.7; }
@@ -146,6 +151,7 @@
 <header class="ust"><div class="ic">
   <a class="logo" href="index.html"><img src="icons/icon-192.png" alt="" width="40" height="40"><span data-uygulama-adi>Baykuiz</span></a>
   <nav aria-label="Sayfa bölümleri"><a href="#nasil">Nasıl çalışır?</a><a href="#modlar">Etkinlikler</a><a href="#sorular">Sorular</a><a href="#gizlilik">Öğrenci verisi</a></nav>
+  <button class="btn ghost" type="button" data-dil-degis translate="no">English</button>
   <a class="btn ghost" href="giris.html" id="girisBtn">Giriş yap</a>
   <a class="btn primary" href="giris.html?kayit=1" id="kayitBtn">Ücretsiz kayıt ol</a>
 </div></header>
@@ -156,7 +162,7 @@
     <h1>Telefonsuz sınıfta <em>herkesin sesi</em></h1>
     <p class="alt">Öğrenciler basılı kartlarını kaldırır, siz telefonunuzla bütün sınıfı birkaç saniyede okutursunuz. Sorular tahtada, sonuçlar raporunuzda.</p>
     <div class="row"><a class="btn primary lg" href="giris.html?kayit=1" id="baslaBtn">Ücretsiz başla</a><button class="btn lg" id="izle" type="button" data-ikon="oynat">Tanıtımı izle</button></div>
-    <div class="guven"><span data-ikon="tik">Öğrencide telefon gerekmez</span><span data-ikon="tik">Soru sınırı yok</span><span data-ikon="tik">Baştan sona Türkçe</span></div>
+    <div class="guven"><span data-ikon="tik">Öğrencide telefon gerekmez</span><span data-ikon="tik">Soru sınırı yok</span><span data-ikon="tik">Türkçe ve İngilizce arayüz</span></div>
   </div>
   <div class="tahtakap">
     <img class="kus" src="icons/baykus.svg" alt="">
@@ -195,6 +201,10 @@
       <div class="oyun"><div class="carkornek"><svg class="c" id="oCark" viewBox="0 0 200 200" aria-hidden="true"></svg></div><div style="text-align:center"><div class="cikan" id="oCikan" aria-live="polite"></div><button class="btn" id="oDondur" type="button" style="margin-top:8px">Çarkı çevir</button></div></div></article>
     <article class="mod genis acik"><div><h3>Gruplama oyunu</h3><p>Sözcükler tek tek gelir, öğrenci doğru gruba taşır. Yazım, sözcük türü, taşıtlar: grupları siz belirlersiniz.</p></div>
       <div class="oyun"><div class="grupornek"><div class="sozcuk" id="oSozcuk"></div><button type="button" data-g="0" style="border-color:#1971c2"><span style="background:#1971c2">DOĞRU</span></button><button type="button" data-g="1" style="border-color:#d9480f"><span style="background:#d9480f">YANLIŞ</span></button></div></div></article>
+    <article class="mod genis"><div><h3>Passaparola</h3><p>Her sorunun cevabı kendi harfiyle başlar. Üç hazır oyunla hemen başlayınız ya da kendi harflerinizi ve sorularınızı yazınız.</p></div>
+      <div class="oyun"><div class="pporn" id="oPp" translate="no"></div><div style="flex:1;min-width:210px"><b id="oPpS" translate="no" style="display:block;font-size:17px;line-height:1.4"></b><div id="oPpC" translate="no" class="cikan" style="color:#c4163a;margin:8px 0"></div><button class="btn primary" id="oPpB" type="button">Cevabı göster</button></div></div></article>
+    <article class="mod orta5 koyu"><div><h3>Etkinlik Havuzu</h3><p>Etkinliğinizi paylaşınız, meslektaşlarınızın hazırladıklarını derse, konuya ve sınıfa göre bulup kendi panelinize ekleyiniz.</p></div>
+      <div class="oyun" style="flex-direction:column;align-items:stretch;gap:9px"><span class="hvz"><b>Sıfatlar</b><small>Türkçe · 6. sınıf</small></span><span class="hvz"><b>Kesirler</b><small>Matematik · 5. sınıf</small></span><span class="hvz"><b>Simple Past</b><small>İngilizce · 8. sınıf</small></span></div></article>
     <article class="mod"><div><h3>Rastgele öğrenci</h3><p>Herkesin sırası bir kez gelir. Yoklamada olmayanların adı çıkmaz.</p></div>
       <div class="oyun" style="flex-direction:column;gap:14px"><div class="buyukad" id="oAd">Zeynep</div><button class="btn primary" id="oSec" type="button">Öğrenci seç</button></div></article>
     <article class="mod"><div><h3>Takımlar</h3><p>Sınıfı elle ya da rastgele takımlara ayırınız, isterseniz takımları yarıştırınız.</p></div>
@@ -211,13 +221,14 @@
     <details><summary>Öğrencilerin telefona ihtiyacı var mı?</summary><p>Hayır. Öğrenciler yalnızca basılı kart kullanır. Kart okutmak için öğretmenin telefonu yeterlidir. Kutu açma, çarkıfelek ve gruplama gibi etkinliklerde telefona hiç gerek kalmaz.</p></details>
     <details><summary>Bir sınıfta kaç öğrenci olabilir?</summary><p>En fazla 63 numaralı kart yazdırabilirsiniz. Aynı kartları bütün sınıflarınızda yeniden kullanabilirsiniz.</p></details>
     <details><summary>O gün gelmeyen öğrenciler ne olacak?</summary><p>Dersten önce ya da ders sırasında yoklamaya işlersiniz. Adları o gün seçimlerde ve takımlarda çıkmaz, ertesi gün kendiliğinden geri gelir.</p></details>
+    <details><summary>Akıllı tahtada her seferinde parola yazacak mıyım?</summary><p>Hayır. Telefonunuzda çıkan 6 haneli kodu tahtaya yazmanız yeterlidir. Tahta seçtiğiniz süre boyunca bağlı kalır, bağlantıyı telefondan istediğiniz an kesebilirsiniz.</p></details>
     <details><summary>İnternet gerekir mi?</summary><p>Evet. Tahta ve telefon aynı derse internet üzerinden bağlanır. Aynı ağda olmaları gerekmez.</p></details>
   </div>
 </div></section>
 
 <section class="bolum" id="gizlilik"><div class="ic"><div class="gizlilik">
   <div><h2>Öğrenciden veri istemeyen bir sınıf</h2><p>Öğrenciler hesap açmaz ve cihaz kullanmaz. Öğrenci adı girmek zorunlu değildir, yalnızca kart numarasıyla da çalışabilirsiniz.</p></div>
-  <ul><li data-ikon="tik">Başka öğretmenler verilerinizi göremez</li><li data-ikon="tik">Verilerinizi istediğiniz zaman indirirsiniz</li><li data-ikon="tik">Hesabınızı ve verilerinizi tek yerden silersiniz</li></ul>
+  <ul><li data-ikon="tik">Siz paylaşmadıkça başkaları verilerinizi göremez</li><li data-ikon="tik">Verilerinizi istediğiniz zaman indirirsiniz</li><li data-ikon="tik">Hesabınızı ve verilerinizi tek yerden silersiniz</li></ul>
 </div></div></section>
 
 <section class="son"><div class="ic"><img src="icons/baykus.svg" alt=""><h2>Yarınki dersinizde deneyiniz</h2><div class="row" style="justify-content:center"><a class="btn primary lg" href="giris.html?kayit=1" id="sonBtn">Ücretsiz kayıt ol</a><a class="btn lg" href="kartlar.html">Kartları incele</a></div></div></section>

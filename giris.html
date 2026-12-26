@@ -10,19 +10,26 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/ortak.css">
+<script src="js/dil.js"></script>
 <style>
   body { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }
   .tanit { background: #deebf3; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 40px 48px; min-width: 0; }
   .tanit video { width: 100%; border-radius: 24px; display: block; box-shadow: var(--shadow-lg); }
   .tanit h2 { font-size: clamp(26px, 2.800vw, 40px); line-height: 1.12; letter-spacing: -.035em; margin: 0; }
   .tanit p { margin: 0; color: #46586d; font-size: 17px; max-width: 30em; }
-  .sag { display: flex; align-items: flex-start; justify-content: center; padding: 6vh 18px 40px; }
+  .sag { position: relative; display: flex; align-items: flex-start; justify-content: center; padding: 6vh 18px 40px; }
   @media (max-width: 920px) { body { display: block; } .tanit { display: none; } }
   .kutu { width: 100%; max-width: 430px; }
   .kutu .card { padding: 24px; box-shadow: var(--shadow-lg); border-radius: 24px; }
   .logo { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; text-decoration: none; color: var(--ink); }
   .logo b { font-size: 27px; letter-spacing: -.03em; line-height: 1.1; }
   .logo div { color: var(--muted); font-size: 15px; }
+  .kodalan { font-size: 34px !important; font-weight: 800; text-align: center; letter-spacing: .14em; }
+  .tuslar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .tuslar button { min-height: 56px; font-size: 22px; font-weight: 700; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+  .tuslar button:active { background: var(--accent-soft); }
+  .kodno { font-size: 84px; font-weight: 800; line-height: 1.15; color: var(--accent); }
+  .dilsag { position: absolute; right: 18px; top: 14px; }
   .ayrac { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 14px 0; }
   .ayrac::before, .ayrac::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .gbtn img { width: 18px; height: 18px; }
@@ -36,8 +43,9 @@
   <h2>Telefonsuz sınıfta herkesin sesi</h2>
   <p>Kart okutma, kutu açma, çarkıfelek, takımlar ve gruplama. Hepsi tek hesapta.</p>
 </aside>
-<div class="sag"><div class="kutu">
+<div class="sag"><button class="btn sm dilsag" type="button" data-dil-degis translate="no">English</button><div class="kutu">
   <a class="logo" href="index.html"><img src="icons/icon-192.png" alt="" width="54" height="54"><span><b data-uygulama-adi>Baykuiz</b><div>Öğretmen girişi</div></span></a>
+  <div class="note info hidden" id="tahtaNot" style="margin-bottom:12px">Tahta bağlantısı sona erdi. Yeniden bağlanmak için telefonunuzdaki kodu kullanınız.</div>
   <div class="note info hidden" id="bostaNot" style="margin-bottom:12px">Uzun süre işlem yapılmadığı için oturumunuz güvenlik amacıyla kapatıldı.</div>
 
   
@@ -62,7 +70,26 @@
       <div class="hata" id="hata"></div>
       <button class="btn primary block" type="submit" id="gonder">Giriş yap</button>
     </form>
+    <button class="btn block" id="kodAc" type="button" data-ikon="baglan" style="margin-top:10px">Telefondaki kodla bağlan</button>
     <p class="small" style="text-align:center;margin:14px 0 0"><a href="#" id="unuttum">Parolamı unuttum</a></p>
+  </div>
+
+  
+  <div class="card hidden" id="kKod">
+    <div id="kodGir">
+      <h2>Telefondaki kodla bağlan</h2>
+      <p class="small muted">Telefonunuzda Baykuiz'i açıp <b>Tahtaya bağlan</b> düğmesine basınız. Çıkan 6 haneli kodu buraya yazınız.</p>
+      <input id="kodAlan" type="text" inputmode="numeric" maxlength="7" autocomplete="off" aria-label="6 haneli kod" class="kodalan">
+      <div class="tuslar" id="tuslar"></div>
+      <div class="hata" id="kodHata"></div>
+      <button class="btn primary block" id="kodGonder" type="button">Bağlan</button>
+    </div>
+    <div id="kodBekle" class="hidden" style="text-align:center">
+      <h2>Telefonunuzdan onaylayınız</h2>
+      <p class="muted">Telefonda bu sayı görünüyorsa <b>Sayı aynı, bağla</b> düğmesine basınız.</p>
+      <div class="kodno" id="kodNo" translate="no"></div><span class="spin"></span>
+    </div>
+    <p class="small" style="text-align:center;margin:14px 0 0"><a href="#" id="kodGeri">E-posta ve parolayla giriş yap</a></p>
   </div>
 
   
