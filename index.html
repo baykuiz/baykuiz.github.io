@@ -5,8 +5,23 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com https://*.firebaseio.com https://*.firebasedatabase.app; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseapp.com https://www.google.com; frame-src https://*.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app https://www.google.com https://recaptcha.google.com https://accounts.google.com; img-src 'self' data: blob: https://www.gstatic.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: mediastream:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{ad} · Telefonsuz sınıfta herkesin sesi</title>
-<meta name="description" content="Öğrencilerin telefon kullanmadan, basılı kartlarla cevap verdiği ücretsiz sınıf etkinliği platformu.">
+<title>Baykuiz: Telefonsuz Sınıf İçin Ücretsiz Kart Okutma ve Oyunlar</title>
+<meta name="description" content="Öğrenciler basılı kartla cevap verir, siz tek telefonla okutursunuz. Kutu açma, çarkıfelek, passaparola ve gruplama oyunları. Öğretmenlere ücretsiz.">
+<link rel="canonical" href="https://baykuiz.github.io/">
+<link rel="alternate" hreflang="tr" href="https://baykuiz.github.io/">
+<link rel="alternate" hreflang="en" href="https://baykuiz.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://baykuiz.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baykuiz">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Baykuiz: Telefonsuz Sınıf İçin Ücretsiz Kart Okutma ve Oyunlar">
+<meta property="og:description" content="Öğrenciler basılı kartla cevap verir, siz tek telefonla okutursunuz. Kutu açma, çarkıfelek, passaparola ve gruplama oyunları. Öğretmenlere ücretsiz.">
+<meta property="og:url" content="https://baykuiz.github.io/">
+<meta property="og:image" content="https://baykuiz.github.io/medya/tanitim/paylasim-tr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://baykuiz.github.io/#site", "name": "Baykuiz", "url": "https://baykuiz.github.io/", "inLanguage": ["tr", "en"]}, {"@type": "WebApplication", "name": "Baykuiz", "url": "https://baykuiz.github.io/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "browserRequirements": "JavaScript gerekir", "isAccessibleForFree": true, "inLanguage": ["tr", "en"], "description": "Öğrenciler basılı kartla cevap verir, siz tek telefonla okutursunuz. Kutu açma, çarkıfelek, passaparola ve gruplama oyunları. Öğretmenlere ücretsiz.", "image": "https://baykuiz.github.io/medya/tanitim/paylasim-tr.jpg", "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}, {"@type": "VideoObject", "name": "Baykuiz: Telefonsuz sınıfta kart okutma ve sınıf oyunları", "description": "Bütün sınıf kartla cevap verir, öğretmen tek telefonla okutur. Kutu açma, çarkıfelek, takım yarışması, gruplama ve passaparola etkinlikleri.", "thumbnailUrl": ["https://baykuiz.github.io/medya/tanitim-1.jpg"], "contentUrl": "https://baykuiz.github.io/medya/tanitim-1.mp4", "uploadDate": "2026-12-28T09:00:00+03:00", "duration": "PT31S", "inLanguage": "tr"}, {"@type": "VideoObject", "name": "Baykuiz nasıl kullanılır? Kayıt, telefon koduyla bağlanma ve Etkinlik Havuzu", "description": "Ücretsiz kayıt, akıllı tahtaya telefondaki kodla bağlanma, etkinlik paylaşma ve İngilizce arayüz.", "thumbnailUrl": ["https://baykuiz.github.io/medya/tanitim-2.jpg"], "contentUrl": "https://baykuiz.github.io/medya/tanitim-2.mp4", "uploadDate": "2026-12-28T09:00:00+03:00", "duration": "PT36S", "inLanguage": "tr"}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="icons/icon-192.png">
@@ -131,12 +146,24 @@
   @media (max-width: 860px) { .gizlilik { grid-template-columns: 1fr; padding: 34px 26px; gap: 28px; } }
   .son { text-align: center; padding: 84px 0 76px; } .son img { width: 116px; } .son h2 { margin: 12px auto 24px; font-size: clamp(30px, 4.400vw, 50px); letter-spacing: -.04em; line-height: 1.08; max-width: 14em; }
   footer { border-top: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 14.500px; padding: 26px 0; }
+  footer .ic.altbag { justify-content: flex-start; gap: 10px 22px; padding-bottom: 18px; } footer .altbag a { color: #46586d; font-weight: 600; }
   footer .ic { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   /* Karşılama videosu */
   .tanitim { position: fixed; inset: 0; z-index: 100; background: #deebf3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); transition: opacity .5s; }
-  .tanitim.bitti { opacity: 0; pointer-events: none; }
   /* Video hiçbir ekranda kırpılmaz: genişliğe ve yüksekliğe birlikte sığar, kendi çözünürlüğünden fazla büyütülmez */
-  .tanitim video { display: block; aspect-ratio: 16 / 9; width: min(100%, 1280px, calc((100vh - 118px) * 16 / 9)); width: min(100%, 1280px, calc((100dvh - 118px) * 16 / 9)); height: auto; border-radius: 22px; box-shadow: var(--shadow-lg); cursor: pointer; }
+  .tanitim video { display: block; aspect-ratio: 1; width: min(100%, 1080px, calc(100vh - 118px)); width: min(100%, 1080px, calc(100dvh - 118px)); height: auto; border-radius: 22px; box-shadow: var(--shadow-lg); background: #0f1c2e; }
+  /* Tanıtım videoları */
+  .videolar { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  @media (min-width: 941px) { .videobol { display: grid; grid-template-columns: 1fr 2.1fr; gap: 48px; align-items: center; } .videobol .giris { margin: 0 !important; } .videobol h2 { font-size: 36px; } }
+  .videolar button { position: relative; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .videolar .kare { position: relative; display: block; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .videolar img { display: block; width: 100%; height: auto; aspect-ratio: 1; transition: transform .35s; }
+  .videolar button:hover img { transform: scale(1.03); }
+  .videolar .oyn { position: absolute; left: 18px; bottom: 18px; width: 72px; height: 72px; border-radius: 50%; background: var(--amber); color: var(--lacivert); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 26px rgba(15,28,46,.35); }
+  .videolar .oyn .ik { width: 34px; height: 34px; }
+  .videolar b { display: block; font-size: 19px; margin: 16px 0 2px; letter-spacing: -.02em; }
+  .videolar small { color: var(--muted); font-size: 15px; }
+  @media (max-width: 620px) { .videolar { grid-template-columns: 1fr; max-width: 420px; } }
   .tanitim .row { justify-content: center; flex: 0 0 auto; }
   /* Alçak ekranlarda açılış bölümü tek bakışta görünsün */
   @media (min-width: 941px) and (max-height: 800px) {
@@ -165,7 +192,7 @@
     <div class="guven"><span data-ikon="tik">Öğrencide telefon gerekmez</span><span data-ikon="tik">Soru sınırı yok</span><span data-ikon="tik">Türkçe ve İngilizce arayüz</span></div>
   </div>
   <div class="tahtakap">
-    <img class="kus" src="icons/baykus.svg" alt="">
+    <img class="kus" src="icons/baykus.svg" alt="Baykuiz baykuşu">
     <div class="tahta">
       <div class="tust"><span>7/B · Soru 3 / 10</span><span id="dDurum">Örnek ders</span></div>
       <div class="tic">
@@ -175,6 +202,15 @@
       </div>
       <div class="talt"><b id="dSay"></b><button class="btn" id="dTara" type="button" data-ikon="kamera">Sınıfı tara</button><button class="btn primary" id="dSonuc" type="button">Sonucu göster</button></div>
     </div>
+  </div>
+</div></section>
+
+<section class="bolum" id="videolar"><div class="ic videobol"><div>
+  <h2>Baykuiz'i iki kısa videoda tanıyınız</h2>
+  <p class="giris">Yarım dakikada sınıfta nasıl kullanıldığını, sonra da nasıl başlayacağınızı görünüz.</p></div>
+  <div class="videolar">
+    <button type="button" data-video="0"><span class="kare"><img src="medya/tanitim-1.jpg" alt="Öğrenciler kartlarını kaldırmış, doğru cevaplar yeşil, yanlış cevaplar kırmızı işaretli" width="800" height="800" loading="lazy"><span class="oyn" data-ikon="oynat"></span></span><b>Kart okutma ve etkinlikler</b><small>31 saniye, sesli</small></button>
+    <button type="button" data-video="1"><span class="kare"><img src="medya/tanitim-2.jpg" alt="Baykuiz baykuşu ve dört başlık: Kayıt, Kod, Havuz, English" width="800" height="800" loading="lazy"><span class="oyn" data-ikon="oynat"></span></span><b>Kayıt, telefon kodu ve Etkinlik Havuzu</b><small>36 saniye, sesli</small></button>
   </div>
 </div></section>
 
@@ -234,7 +270,7 @@
 <section class="son"><div class="ic"><img src="icons/baykus.svg" alt=""><h2>Yarınki dersinizde deneyiniz</h2><div class="row" style="justify-content:center"><a class="btn primary lg" href="giris.html?kayit=1" id="sonBtn">Ücretsiz kayıt ol</a><a class="btn lg" href="kartlar.html">Kartları incele</a></div></div></section>
 </main>
 
-<footer><div class="ic"><span><b data-uygulama-adi>Baykuiz</b> · Ücretsiz sınıf etkinliği platformu</span><span>© 2026 · Tüm hakları saklıdır</span></div></footer>
+<footer><div class="ic altbag"><a href="kart-okutma.html">Kart okutma</a><a href="kutu-acma-oyunu.html">Kutu açma oyunu</a><a href="puanli-carkifelek.html">Puanlı çarkıfelek</a><a href="passaparola-oyunu.html">Passaparola oyunu</a><a href="gruplama-oyunu.html">Gruplama oyunu</a><a href="rastgele-ogrenci-takim-olusturma.html">Rastgele öğrenci ve takım</a><a href="kartlar.html">Yazdırılabilir kartlar</a><a href="en.html" lang="en" translate="no">English overview</a></div><div class="ic"><span><b data-uygulama-adi>Baykuiz</b> · Ücretsiz sınıf etkinliği platformu</span><span>© 2026 · Tüm hakları saklıdır</span></div></footer>
 <script src="js/ayar.js"></script>
 <script src="js/vendor/firebase.js"></script>
 <script src="js/veri.js"></script>
